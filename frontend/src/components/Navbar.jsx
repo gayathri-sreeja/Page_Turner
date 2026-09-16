@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import useAuthStore from '../store/authStore';
 
 export default function Navbar() {
@@ -12,10 +12,14 @@ export default function Navbar() {
 
   return (
     <nav className="navbar">
-      <span className="navbar-brand">PageTurner</span>
+      <Link to="/" className="navbar-brand">PageTurner</Link>
       <div className="navbar-links">
         <NavLink to="/shelf">My Shelf</NavLink>
-        <NavLink to="/suggest">Suggestions</NavLink>
+        <NavLink to="/next-reads">Next Reads</NavLink>
+        <NavLink to="/constellation">Constellation</NavLink>
+        <NavLink to="/compatibility">Compatibility</NavLink>
+        <NavLink to="/blend">Blend</NavLink>
+        <NavLink to="/journey">My Journey</NavLink>
       </div>
       <div className="navbar-user">
         <span>{user?.username}</span>

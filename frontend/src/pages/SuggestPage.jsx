@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { api } from '../api/client';
+import NextReadsButton from '../components/NextReadsButton';
 
 const QUICK_REPLIES = [
   'Suggest something similar to what I have read',
@@ -73,6 +74,7 @@ export default function SuggestPage() {
                       <h4 className="suggestion-title">{s.title}</h4>
                       <p className="suggestion-author">by {s.author}</p>
                       <p className="suggestion-reason">{s.reason}</p>
+                      <NextReadsButton book={s} source="chat" />
                     </div>
                   ))}
                 </div>

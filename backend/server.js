@@ -2,9 +2,16 @@ require('dotenv').config(); // must be first — loads .env before any other req
 const express = require('express');
 const cors = require('cors');
 
-const authRoutes    = require('./routes/auth');
-const bookRoutes    = require('./routes/books');
-const suggestRoutes = require('./routes/suggest');
+const authRoutes          = require('./routes/auth');
+const bookRoutes          = require('./routes/books');
+const suggestRoutes       = require('./routes/suggest');
+const catalogRoutes       = require('./routes/catalog');
+const readingDnaRoutes    = require('./routes/readingDna');
+const compatibilityRoutes = require('./routes/compatibility');
+const constellationRoutes = require('./routes/constellation');
+const blendRoutes          = require('./routes/blend');
+const challengesRoutes     = require('./routes/challenges');
+const nextReadsRoutes      = require('./routes/nextReads');
 
 const app = express();
 
@@ -16,9 +23,16 @@ app.use(cors({
 
 app.use(express.json()); // parse JSON request bodies
 
-app.use('/auth',    authRoutes);
-app.use('/books',   bookRoutes);
-app.use('/suggest', suggestRoutes);
+app.use('/auth',          authRoutes);
+app.use('/books',         bookRoutes);
+app.use('/suggest',       suggestRoutes);
+app.use('/catalog',       catalogRoutes);
+app.use('/reading-dna',   readingDnaRoutes);
+app.use('/compatibility', compatibilityRoutes);
+app.use('/constellation', constellationRoutes);
+app.use('/blend',         blendRoutes);
+app.use('/challenges',    challengesRoutes);
+app.use('/next-reads',    nextReadsRoutes);
 
 // Render and uptime monitors hit this to confirm the server is alive
 app.get('/health', (_req, res) => res.json({ status: 'ok' }));

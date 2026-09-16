@@ -120,6 +120,13 @@ router.put('/:id', async (req, res) => {
       );
     }
 
+    // A cached cover is looked up by title/author — if either changed, the
+    // old cache entry may no longer match this book, so drop it and let the
+    // next /catalog/covers call look it up fresh.
+    if (title !== undefined || author !== undefined) {
+      await pool.query(`DELETE FROM book_cover_cache WHERE book_id = $1`, [updatedBook.id]);
+    }
+
     res.json(updatedBook);
   } catch (err) {
     console.error('PUT /books/:id error:', err);
